@@ -162,22 +162,29 @@ public class GameEngine implements KeyListener{
                                         }
                                         collision = true;
                                     }
-                                    brick.destroy();
-                                    canvas.removeBrick(r, c);
-                                    gameModel.increaseScore();
-                                    canvas.showScores();
-                                    if(gameModel.allBricksDestroyed() == true ){
-                                        gameModel.getBall().setLaunched(false);
-                                        gameModel.getBall().setVx(0);
-                                        gameModel.getBall().setVy(0);
-                                        canvas.showWin();
-                                        canvas.finalScore();
-                                        highScoreStorage.saveHighScore(gameModel.getScore());
-                                        int loadHighScore = highScoreStorage.loadHighScore();
-                                        canvas.showHighScore(loadHighScore);
-                                        gameState = GameState.WON;
-                                        gameTimer.stop();
+                                    brick.hit();
+                                    if(brick.isActive() == false){
+                                        canvas.removeBrick(r, c);
+                                        gameModel.increaseScore();
+                                        canvas.showScores();
+                                    }
+                                    if(brick.getHitPoints() == 1 && brick.isActive()){
+                                        canvas.damageBrick(r, c);
+                                    }
+                                    if(brick.isActive() == false){
+                                        if(gameModel.allBricksDestroyed() == true ){
+                                            gameModel.getBall().setLaunched(false);
+                                            gameModel.getBall().setVx(0);
+                                            gameModel.getBall().setVy(0);
+                                            canvas.showWin();
+                                            canvas.finalScore();
+                                            highScoreStorage.saveHighScore(gameModel.getScore());
+                                            int loadHighScore = highScoreStorage.loadHighScore();
+                                            canvas.showHighScore(loadHighScore);
+                                            gameState = GameState.WON;
+                                            gameTimer.stop();
 
+                                        }
                                     }
                                 }
                             }
