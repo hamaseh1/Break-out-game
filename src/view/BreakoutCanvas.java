@@ -232,21 +232,20 @@ public class BreakoutCanvas extends GCanvas {
                     brickShape[r][c] = new GRoundRect(bricks[r][c].getX(), bricks[r][c].getY(), bricks[r][c].getWidth(), bricks[r][c].getHeight(), 5, 5);
                     if(bricks[r][c].getHitPoints() == 2){
                         if (r == 0){
-                            brickShape[r][c].setColor(Color.decode("#C96F9F"));
+                            brickShape[r][c].setColor(Color.decode("#A84D7D"));
                         }
                         else if (r == 1) {
-                        brickShape[r][c].setColor(Color.decode("#7770C5"));
+                        brickShape[r][c].setColor(Color.decode("#5750A5"));
                         }
                         else if (r == 2) {
-                            brickShape[r][c].setColor(Color.decode("#526FCB"));
+                            brickShape[r][c].setColor(Color.decode("#344FA8"));
                         }
                         else if (r == 3) {
-                            brickShape[r][c].setColor(Color.decode("#43AAA5"));
+                            brickShape[r][c].setColor(Color.decode("#27847F"));
                         }
                         else if (r == 4) {
-                            brickShape[r][c].setColor(Color.decode("#C49B52"));
+                            brickShape[r][c].setColor(Color.decode("#A77C32"));
                         }
-
                     }
                     else {
                         if (r == 0) {
