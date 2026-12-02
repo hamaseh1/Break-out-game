@@ -96,6 +96,8 @@ public class GameEngine implements KeyListener{
                     double previousX = gameModel.getBall().getX();
                     double previousY = gameModel.getBall().getY();
                     gameModel.getBall().move();
+                    double currentX = gameModel.getBall().getX();
+                    double currentY = gameModel.getBall().getY();
                     canvas.updateBall();
                     if (gameModel.getBall().getX() >= gameModel.getScreenWidth() - gameModel.getBall().getSize()){
                     gameModel.getBall().setVx( - gameModel.getBall().getVx());
@@ -105,9 +107,9 @@ public class GameEngine implements KeyListener{
                         gameModel.getBall().setVx( - gameModel.getBall().getVx());
                         gameModel.getBall().setX(0);
                     } 
-                    if (gameModel.getBall().getY() <= 0) {
+                    if (gameModel.getBall().getY() <= 35) {
                         gameModel.getBall().setVy( - gameModel.getBall().getVy());
-                        gameModel.getBall().setY(0);
+                        gameModel.getBall().setY(35);
                     }
                     if (gameModel.getBall().getSize() + gameModel.getBall().getX() >= gameModel.getPaddle().getX()
                     && gameModel.getBall().getX() <= gameModel.getPaddle().getX() + gameModel.getPaddle().getWidth()
@@ -131,18 +133,21 @@ public class GameEngine implements KeyListener{
                         for(int c = 0; c < 8; c ++){
                             Brick brick = gameModel.getBricks()[r][c];
                             if(brick.isActive()){
-                                if(gameModel.getBall().getX() <= gameModel.getBricks()[r][c].getX() + gameModel.getBricks()[r][c].getWidth()
-                                && gameModel.getBall().getX() + gameModel.getBall().getSize() >= gameModel.getBricks()[r][c].getX()
-                                && gameModel.getBall().getY() + gameModel.getBall().getSize() >= gameModel.getBricks()[r][c].getY()
-                                && gameModel.getBall().getY() <= gameModel.getBricks()[r][c].getY() + gameModel.getBricks()[r][c].getHeight()){
-                                    double overLapX = Math.min(gameModel.getBall().getX() + gameModel.getBall().getSize(),
+                                if(currentX < brick.getX() + brick.getWidth() 
+                                && currentX + gameModel.getBall().getSize() > brick.getX()
+                                && currentY < brick.getY() + brick.getHeight()
+                                && currentY + gameModel.getBall().getSize() > brick.getY()){
+                                    double overLapX = Math.min(currentX + gameModel.getBall().getSize(),
                                     gameModel.getBricks()[r][c].getX() +  gameModel.getBricks()[r][c].getWidth())
-                                    - Math.max(gameModel.getBall().getX(), gameModel.getBricks()[r][c].getX());
-                                    double overLapY = Math.min(gameModel.getBall().getY() + gameModel.getBall().getSize(),
+                                    - Math.max(currentX, gameModel.getBricks()[r][c].getX());
+                                    double overLapY = Math.min(currentY + gameModel.getBall().getSize(),
                                     gameModel.getBricks()[r][c].getY() +  gameModel.getBricks()[r][c].getHeight())
-                                    - Math.max(gameModel.getBall().getY(), gameModel.getBricks()[r][c].getY());
+                                    - Math.max(currentY, gameModel.getBricks()[r][c].getY());
                                     if(collision == false){
-                                        if (overLapX < overLapY){
+                                        if (overLapX < overLapY && !( (previousY + gameModel.getBall().getSize() <= brick.getY()
+                                        && currentY + gameModel.getBall().getSize() >= brick.getY())
+                                        ||(previousY >= brick.getY() + brick.getHeight()
+                                        && currentY <= brick.getY() + brick.getHeight()))){
                                             if(gameModel.getBall().getVx() > 0){
                                                 gameModel.getBall().setX(brick.getX() - gameModel.getBall().getSize());
                                             }
